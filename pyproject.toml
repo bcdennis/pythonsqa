@@ -1,0 +1,60 @@
+[project]
+name = "pythonsqa"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+addopts = "-v --strict-markers --strict-config --cov=src --cov=pythonsqa --cov-report=term-missing --cov-report=html"
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+
+[tool.ruff]
+# Ruff = linter + formatter + import sorter
+line-length = 100
+target-version = "py310"
+
+# Enable common, beginner-friendly rule sets
+lint.select = ["E", "F", "I", "B", "UP", "SIM"]
+# E,F: base errors; I: import sort; B: bugbear; UP: pyupgrade; SIM: simplify
+lint.ignore = ["E203"]  # keeps slicing compatible if you ever use Black-style
+lint.fixable = ["ALL"]
+
+# Make `ruff format` your code formatter
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# Keep isort (import sorter) consistent with your package name
+[tool.ruff.lint.isort]
+known-first-party = ["pythonsqa"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+strict_optional = true
+check_untyped_defs = true
+
+[tool.bandit]
+exclude_dirs = ["tests", "test"]
+skips = ["B101"]  # Skip assert_used check (commonly used in tests)
+
+[tool.poetry.dependencies]
+pytest = "^8.4.2"
+ruff = "^0.14.3"
+
+[dependency-groups]
+dev = [
+    "pytest (>=8.4.2,<9.0.0)",
+    "pytest-cov (>=6.0.0,<7.0.0)",
+    "pytest-mock (>=3.14.0,<4.0.0)",
+    "pytest-xdist (>=3.6.1,<4.0.0)",
+    "ruff (>=0.14.3,<0.15.0)",
+    "mypy (>=1.14.0,<2.0.0)",
+    "bandit (>=1.8.0,<2.0.0)",
+    "pre-commit (>=4.0.1,<5.0.0)"
+]
